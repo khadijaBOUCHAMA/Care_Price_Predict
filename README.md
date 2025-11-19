@@ -1,117 +1,125 @@
 # Car Price Predictor
 
-Une application web qui prédit le prix de vente d'une voiture en fonction de ses caractéristiques.
+A web application that predicts the selling price of a car based on its characteristics.
 
-## 🎯 Fonctionnalités
+## 🎯 Features
 
-- **Prédiction automatique** : Estimez le prix d'une voiture instantanément
-- **Interface intuitive** : Formulaire simple et ergonomique
-- **Chargement dynamique** : Les modèles de voitures se chargent selon la marque sélectionnée
-- **Support multi-marques** : Données sur de nombreuses marques et modèles automobiles
+- **Automatic Prediction**: Estimate a car's price instantly
+- **Intuitive Interface**: Simple and user-friendly form
+- **Dynamic Loading**: Car models load automatically based on selected brand
+- **Multi-Brand Support**: Data for numerous car brands and models
 
-## 📊 Caractéristiques d'entrée
+## 📊 Input Features
 
-L'application prend en compte les paramètres suivants pour prédire le prix :
+The application considers the following parameters to predict the price:
 
-- **Marque de la voiture** (company)
-- **Modèle de la voiture** (name)
-- **Année d'achat** (year)
-- **Type de carburant** (fuel_type : essence, diesel, CNG, etc.)
-- **Kilométrage** (kms_driven)
+- **Car Brand** (company)
+- **Car Model** (name)
+- **Year of Purchase** (year)
+- **Fuel Type** (fuel_type: petrol, diesel, CNG, etc.)
+- **Mileage** (kms_driven)
 
 ## 🏗️ Architecture
 
 ### Backend
 
-- **Framework** : Flask
-- **Modèle ML** : Régression Linéaire (Linear Regression)
-- **Sérialisation** : Pickle
+- **Framework**: Flask
+- **ML Model**: Linear Regression
+- **Serialization**: Pickle
 
 ### Frontend
 
-- **Framework** : HTML5, CSS3, JavaScript
-- **UI Library** : Bootstrap 4.5
-- **jQuery** : Pour les requêtes AJAX
+- **Framework**: HTML5, CSS3, JavaScript
+- **UI Library**: Bootstrap 4.5
+- **jQuery**: For AJAX requests
 
-## 📁 Structure du projet
+## 📁 Project Structure
 
 ```
 Care_Price_Predict/
-├── application.py              # Application Flask principale
-├── requirements.txt            # Dépendances Python
-├── LinearRegressionModel.pkl   # Modèle ML entraîné
-├── Cleaned_Care.csv           # Dataset de données de voitures
-├── quikr_car.csv             # Source de données brutes
+├── application.py              # Main Flask application
+├── requirements.txt            # Python dependencies
+├── LinearRegressionModel.pkl   # Trained ML model
+├── Cleaned_Care.csv           # Car data dataset
+├── quikr_car.csv             # Raw data source
 ├── templates/
-│   └── index.html            # Interface utilisateur
+│   └── index.html            # User interface
 └── static/
     ├── css/
-    │   └── style.css         # Styles personnalisés
-    └── images/               # Images du projet
+    │   └── style.css         # Custom styles
+    └── images/               # Project images
 ```
 
-## 🚀 Démarrage rapide
+## 🚀 Quick Start
 
-### Prérequis
+### Prerequisites
 
 - Python 3.6+
-- pip (gestionnaire de paquets Python)
+- pip (Python package manager)
 
 ### Installation
 
-1. **Clonez le repository** (si applicable)
+1. **Clone the repository** (if applicable)
 
-2. **Installez les dépendances** :
+2. **Install dependencies**:
 ```bash
 pip install -r requirements.txt
 ```
 
-3. **Lancez l'application** :
+3. **Run the application**:
 ```bash
 python application.py
 ```
 
-4. **Accédez à l'application** :
-Ouvrez votre navigateur et allez à `http://localhost:5000`
+4. **Access the application**:
+Open your browser and navigate to `http://localhost:5000`
 
-## 📦 Dépendances principales
+## 📦 Main Dependencies
 
-- **Flask** (1.1.2) : Framework web
-- **Flask-Cors** (3.0.8) : Support CORS
-- **pandas** (1.0.4) : Manipulation de données
-- **numpy** (1.18.5) : Calculs numériques
-- **scikit-learn** (0.22.2) : Machine Learning
-- **gunicorn** (20.0.4) : Serveur WSGI pour la production
+- **Flask** (1.1.2): Web framework
+- **Flask-Cors** (3.0.8): CORS support
+- **pandas** (1.0.4): Data manipulation
+- **numpy** (1.18.5): Numerical computations
+- **scikit-learn** (0.22.2): Machine Learning
+- **gunicorn** (20.0.4): WSGI server for production
 
-## 💡 Utilisation
+## 💡 Usage
 
-1. Sélectionnez la **marque** de la voiture
-2. Le **modèle** se met à jour automatiquement selon la marque
-3. Remplissez les autres détails (année, type de carburant, kilométrage)
-4. Cliquez sur **"Predict Price"**
-5. Le prix estimé s'affiche dans la section "Prediction"
+1. Select the car **brand**
+2. The **model** updates automatically based on selected brand
+3. Fill in other details (year, fuel type, mileage)
+4. Click **"Predict Price"**
+5. The estimated price appears in the "Prediction" section
 
-## 🤖 Modèle Machine Learning
+## 🤖 Machine Learning Model
 
-- **Type** : Régression Linéaire
-- **Fichier** : `LinearRegressionModel.pkl`
-- **Données d'entraînement** : `Cleaned_Care.csv`
-- **Variables de sortie** : Prix estimé en dollars
+- **Type**: Linear Regression
+- **File**: `LinearRegressionModel.pkl`
+- **Training Data**: `Cleaned_Care.csv`
+- **Output Variable**: Estimated price in dollars
 
-## 🔧 Points d'extension
+## 🔧 Extension Points
 
-- **Améliorer la précision** : Utiliser des modèles plus avancés (Random Forest, XGBoost)
-- **Ajouter des features** : Couleur, type de transmission, nombre de propriétaires
-- **Déploiement** : Préparer pour Heroku, AWS, ou autre plateforme cloud
-- **Base de données** : Intégrer une base de données pour l'historique des prédictions
+- **Improve Accuracy**: Use advanced models (Random Forest, XGBoost)
+- **Add Features**: Color, transmission type, number of owners
+- **Deployment**: Prepare for Heroku, AWS, or other cloud platforms
+- **Database Integration**: Add database for prediction history
 
-## ⚠️ Notes de développement
+## ⚠️ Development Notes
 
-- Le modèle est chargé au démarrage de l'application
-- Les données sont lues depuis CSV à chaque lancement
-- CORS est activé pour les appels cross-origin
-- Les prédictions retournent des valeurs en dollars avec 2 décimales
+- The model is loaded at application startup
+- Data is read from CSV on each launch
+- CORS is enabled for cross-origin requests
+- Predictions return values in dollars with 2 decimal places
 
+## 📝 License
 
+This project is provided for informational purposes.
 
-**Besoin d'aide ?** Consultez les sources de données ou entraînez à nouveau le modèle avec vos propres données en utilisant scikit-learn.
+## 👤 Author
+
+Developed as a Machine Learning demonstration project.
+
+---
+
+**Need help?** Refer to the data sources or retrain the model with your own data using scikit-learn.
