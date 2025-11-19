@@ -1,0 +1,166 @@
+/* Styles globaux */
+body {
+    /* Remplacez le dégradé par une image de fond */
+    background-image: url('/static/images/d.jpg');
+    /* Remplacez 'votre-image.jpg' par le chemin de votre image */
+    background-size: cover;
+    /* Pour couvrir tout l'écran */
+    background-position: center;
+    /* Pour centrer l'image */
+    background-repeat: no-repeat;
+    /* Pour éviter la répétition de l'image */
+    color: #ffffff00;
+    font-family: 'Arimo', sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Overlay pour améliorer la lisibilité */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 50, 0.5);
+    z-index: -1;
+}
+
+/* Le reste de votre CSS reste inchangé */
+.container-fluid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 150vh;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.114);
+    border-radius: 12px;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.card-body {
+    padding: 0px;
+    text-align: center;
+}
+
+h1 {
+    font-family: 'Roboto', sans-serif;
+    font-size: 45px;
+    color: #0057b3d5;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.card-body h5 {
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.form-group label {
+    font-weight: bold;
+    color: #ffffff;
+    margin-bottom: 5px;
+}
+
+.form-control {
+    width: 100%;
+    max-width: 600px;
+    border-radius: 6px;
+    border: 1px solid #1e3c72;
+    background: rgba(255, 255, 255, 0.9);
+    color: #000;
+    padding: 10px;
+    transition: all 0.3s ease-in-out;
+}
+
+.form-control:focus {
+    border-color: #1e3c72;
+    box-shadow: 0 0 8px rgba(0, 86, 179, 0.5);
+}
+
+.btn-primary {
+    background: #1e3c72;
+    border: none;
+    padding: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 300px;
+    border-radius: 6px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Styles pour l'affichage de la prédiction */
+#prediction {
+    font-size: 24px;
+    font-weight: bold;
+    color: #262157;
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 10px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+    display: inline-block;
+}
+
+/* Effet visuel pour la prédiction */
+.prediction-highlight {
+    animation: fadeIn 0.5s ease-in-out;
+    border: 2px solid #28a745;
+}
+
+.btn-primary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    background: #1a335f;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .card {
+        width: 95%;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .btn-primary {
+        font-size: 16px;
+    }
+}
